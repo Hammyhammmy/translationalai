@@ -16,20 +16,29 @@ FLAT = re.sub(r"<[^>]+>", " ", HTML)
 FLAT = re.sub(r"\s+", " ", FLAT)
 
 
-def test_hero_leads_with_swap_wedge():
-    assert "Chart prep, without the prep work" in FLAT
+def test_hero_speaks_to_preparers_and_their_staff():
+    # 2026-12-11: segment = clinics that prepare before the visit (doctor or staff), not "skip the prep"
+    assert "the staff who prepare their charts" in FLAT
+    assert "Charts prepared in about ten seconds" in FLAT
+    assert "checked against its page" in FLAT
+    assert "without the prep work" not in LOW
 
 
 def test_hero_keeps_provenance_promise_below():
     # provenance identity must survive as the subhead, not be deleted
-    assert "traced" in LOW and "record" in LOW
+    assert "traced" in LOW and "points back to its page" in LOW
 
 
-def test_swap_chip_targets_the_work_not_a_worker():
-    # reframed chip present; human-replacement framings forbidden
-    assert "manual prep" in LOW
+def test_staff_are_made_faster_not_replaced():
+    # staff who prepare charts are users; human-replacement framings forbidden
+    assert "PA, nurse or office staff" in FLAT
     assert "you don't have to hire" not in LOW
     assert "pay someone" not in LOW
+
+
+def test_pilot_request_asks_the_fit_question():
+    assert "When do you (or your staff) read a new referral?" in FLAT
+    assert "data-fit-question" in HTML and "data-fit-mailto" in HTML
 
 
 def test_moat_contrasts_generated_history_against_a_static_form():

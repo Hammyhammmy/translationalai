@@ -514,6 +514,8 @@
   .versus .ours .when { color: var(--rust); }
   .versus p { font-size: 15px; line-height: 1.5; color: var(--muted); margin: 0; }
   @media (max-width: 660px) { .versus { grid-template-columns: 1fr; } }
+  .versus-head { font-size: 22px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; margin: 48px 0 -20px; text-wrap: balance; }
+  .versus-note { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin: 14px 0 0; max-width: 70ch; }
 
   /* -- closing panel ------------------------------------------------- */
   .closer {
@@ -862,21 +864,24 @@
         </div>
       </div>
 
+      <h3 class="versus-head" id="scribe-users">Already using an AI scribe? Keep your scribe. Or let ChartPrepper write the note too.</h3>
       <div class="versus">
         <div>
-          <span class="when">During the visit</span>
-          <h3>An ambient scribe</h3>
-          <p>Captures the visit you are in. Its data is the conversation happening now, and there is
-             no source document to cite.</p>
+          <span class="when">Start here</span>
+          <h3>Alongside your scribe</h3>
+          <p>ChartPrepper prepares the chart before the visit and cites every line. Your scribe captures
+             the visit. Different moments, different data.</p>
         </div>
         <div class="ours">
-          <span class="when">Before the visit</span>
-          <h3>ChartPrepper</h3>
-          <p>Digests everything that came <em>before</em> the visit &mdash; the record pile &mdash;
-             and cites it. A different moment, different data, and provenance a scribe has nothing to
-             point at.</p>
+          <span class="when">Then try</span>
+          <h3>Fifteen seconds instead of a recording</h3>
+          <p>You've already read the chart. After the visit, dictate what you found and what you decided.
+             ChartPrepper writes the note from the chart and your words, every line linked to its page.
+             No transcript to sift through.</p>
         </div>
       </div>
+      <p class="versus-note">In our own test on four fictional urology visits, graded blind by an AI reviewer,
+         the 15-second note was preferred on all four. A small signal, not a clinical study.</p>
     </div>
   </section>
 

@@ -688,3 +688,11 @@ section.flush { padding-top: 56px; }
 
 /* (testimonial old block removed; folded into .proof above) */
 .testimonial { display: none; }
+
+/* Pilot request fit question (index #book, case-studies CTA). nav.js puts the answer in the email subject. */
+.fit-q { border: 0; margin: 0 auto 26px; padding: 0; max-width: 760px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.fit-q legend { width: 100%; padding: 0; margin: 0 0 12px; font-size: 16px; font-weight: 600; color: #0a1f33; text-align: center; }
+.fit-q label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 10px 14px; border: 1px solid #d7dee6; border-radius: 8px; background: #ffffff; font-size: 15px; color: #0a1f33; text-align: left; cursor: pointer; }
+.fit-q label:has(input:checked) { border-color: #00876f; background: #e6f4f0; }
+.fit-q input { accent-color: #00876f; margin: 0; }
+.fit-q input:focus-visible { outline: 2px solid #00876f; outline-offset: 2px; }

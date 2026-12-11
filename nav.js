@@ -63,6 +63,16 @@
     document.body.insertAdjacentHTML('afterbegin', navHTML);
     document.addEventListener('DOMContentLoaded', () => {
         document.body.insertAdjacentHTML('beforeend', footHTML);
+        // pilot request: put the fit answer in the email subject (no form backend; nothing stored)
+        document.querySelectorAll('[data-fit-question]').forEach(q => {
+            const link = q.parentElement.querySelector('[data-fit-mailto]');
+            if (!link) return;
+            const base = link.getAttribute('href').split('?')[0];
+            q.addEventListener('change', e => {
+                const subject = 'Pilot request · reads referrals: ' + e.target.value;
+                link.setAttribute('href', base + '?subject=' + encodeURIComponent(subject));
+            });
+        });
         // mobile menu toggle
         const t = document.querySelector('.nav-toggle');
         const links = document.querySelector('.nav-links');
